@@ -250,5 +250,6 @@ const materiallyUpdated = new Set([
 for (const article of articles) {
   if (detailed[article.slug]) Object.assign(article, detailed[article.slug]);
   if (materiallyUpdated.has(article.slug)) article.updated = ['whatsapp-export-media-omitted','whatsapp-photos-missing-from-pdf','print-whatsapp-chat-with-photos','print-whatsapp-messages-without-screenshots','save-whatsapp-conversation-loved-one','print-whatsapp-one-month','whatsapp-export-multiple-txt-files','print-whatsapp-conversation-double-sided','save-whatsapp-chat-without-screenshots','whatsapp-android-export-with-media','print-part-whatsapp-chat-iphone','chat-bubble-vs-transcript-records','does-whatsapp-export-include-timestamps'].includes(article.slug) ? '2026-11-01' : (article.slug==='export-whatsapp-chat-android' ? '2026-10-30' : '2026-10-28');
+  if (article.slug === 'whatsapp-export-media-omitted') article.updated = '2026-11-30';
 }
 module.exports = articles;
