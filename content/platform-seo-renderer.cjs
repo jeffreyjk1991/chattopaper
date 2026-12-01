@@ -9,7 +9,7 @@ module.exports=function renderPlatformSeo({SITE,layout,write,escapeHtml,platform
     const siblings=guides.filter(x=>x.platform===g.platform&&x.slug!==g.slug).slice(0,6);
     const jsonLd=`<script type="application/ld+json">${JSON.stringify({
       '@context':'https://schema.org','@type':'BlogPosting',
-      headline:g.title,description:g.description,datePublished:g.updated,dateModified:g.updated,
+      headline:g.title,description:g.description,datePublished:g.published||g.updated,dateModified:g.updated,
       mainEntityOfPage:canonical,inLanguage:'en-US',keywords:g.keyword,
       author:{'@id':`${SITE}/#org`},publisher:{'@id':`${SITE}/#org`},
       isPartOf:{'@type':'Blog',name:'ChatToPaper Guides',url:`${SITE}/blog/`},
@@ -57,6 +57,7 @@ module.exports=function renderPlatformSeo({SITE,layout,write,escapeHtml,platform
       <h2>Media and attachment expectations</h2><p>${escapeHtml(g.media)}</p>
       <h2>Platform-specific limitation</h2><p>${escapeHtml(g.limitation)}</p>
       ${officialSource}
+      ${g.platform==='imessage'&&g.intent==='archive'?'<p class="source"><strong>Apple reference:</strong> <a href="https://support.apple.com/guide/iphone/iph2c9c4bfcb/ios" rel="noopener noreferrer">Message retention, deletion and Recently Deleted on iPhone</a>.</p>':''}
       <h2>What to verify before saving</h2>
       <div class="trust"><div><strong>Conversation</strong><p>Make sure the correct thread is selected and the beginning and end match what you expected.</p></div><div><strong>Dates & senders</strong><p>Check several known messages so names and timestamps make sense in context.</p></div><div><strong>Warnings</strong><p>Review any missing-content or unsupported-media notice instead of assuming the PDF is complete.</p></div></div>
       <h2>What the PDF can and cannot prove</h2><p>The PDF is a readable presentation of the supported source data. It does not authenticate who sent a message, recover deleted content, or certify the conversation as legal evidence. Preserve the original export when provenance matters.</p>
