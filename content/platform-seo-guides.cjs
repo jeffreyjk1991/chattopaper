@@ -103,16 +103,17 @@ const archiveSeo={
     ]
   },
   imessage:{
-    title:'How to Archive iMessage Conversations',
-    seoTitle:'How to Archive iMessage Conversations on iPhone or Mac | ChatToPaper',
+    title:'Can You Archive iMessage Conversations on iPhone? How to Save Chats',
+    seoTitle:'Can You Archive iMessages on iPhone? How to Save Chats | ChattoPaper',
     keyword:'archive imessage, how to archive imessage, imessage archive chat, archive iphone messages, archive imessage conversation',
-    description:'Can you archive iMessage conversations? Learn how to preserve iPhone and Mac Messages using the original Messages database or backup plus a readable PDF copy.',
-    answer:'Apple Messages does not provide a separate archive folder for conversations. For a durable iMessage archive, preserve the original Messages database or backup and create a separate PDF copy for easier reading, printing and sharing.',
+    description:'iMessage has no separate chat archive folder. Learn what to do instead on iPhone, how to keep messages, and how to save a private PDF from a supported Mac Messages database.',
+    answer:'No, Apple Messages does not have a dedicated Archive button that moves an existing conversation out of the inbox without deleting it. To preserve a chat, keep an independent backup or a supported copy of the Messages database and save a separate PDF. Muting notifications is not archiving, and deleting a conversation can also remove it from synced devices.',
     faq:[
-      ['Can you archive iMessage conversations?','Apple Messages does not provide a separate archive folder for chats. Preserve the original Messages database or backup, and use a PDF copy when you want an easy-to-read archive.'],
-      ['How do I archive iMessages on iPhone?','Keep the iPhone Messages data in a backup or synced Mac Messages library. ChatToPaper can read a supported Apple Messages chat.db or sms.db copy and turn one conversation into a PDF.'],
-      ['How do I archive an iMessage chat without screenshots?','Use a supported Apple Messages database instead of capturing dozens of screenshots. ChatToPaper reads the source locally, lets you choose a conversation and creates the PDF in the browser.'],
-      ['Can I archive iPhone text messages with timestamps?','Yes for supported source data. ChatToPaper preserves available message order, sender labels and stored timestamps in the PDF preview.']
+      ['Can you archive iMessage conversations without deleting them?','There is no dedicated archive folder for individual conversations in Apple Messages. Hide Alerts can silence notifications, but it does not move the thread out of the conversation list. If your goal is preservation, keep the original data and create a separate readable copy instead.'],
+      ['How do I keep old messages on my iPhone?','In Settings, open Apps, then Messages, and check Keep Messages under Message History. Select Forever if you want to prevent automatic age-based deletion. This setting is not an independent backup, and manual deletion can still sync to other devices using Messages in iCloud. See Apple Support for details.'],
+      ['How do I save an iMessage conversation as a PDF?','If your messages are available on a Mac, verify the conversation and its date range in Messages before making a copy of the local Messages database. In Finder, Go to Folder can open ~/Library/Messages. ChattoPaper reads a supported chat.db or sms.db copy locally, lets you select one thread, and generates a PDF. An iPhone alone does not normally expose that database as a selectable file.'],
+      ['Can I archive iMessages with timestamps and attachments?','For supported message data, ChattoPaper preserves available sender labels, message order and timestamps. Apple Messages attachments are not imported from chat.db in this version; keep the original library or backup and attachment files separately.'],
+      ['Does Recently Deleted work as an archive?','No. Apple says deleted messages and attachments are retained there for up to 30 days, unless removed permanently sooner. Do not delete a conversation just to archive it.']
     ]
   },
   sms:{
@@ -191,7 +192,8 @@ function buildGuide(p,intent){
     seoTitle:intent.seoTitle ? intent.seoTitle(p) : null,
     faq:intent.faq ? intent.faq(p) : null,
     intent:intent.id,
-    updated:intent.id==='archive'?'2026-11-17':UPDATED,
+    published:intent.id==='archive'?'2026-11-17':UPDATED,
+    updated:intent.id==='archive'&&p.key==='imessage'?'2026-11-30':intent.id==='archive'?'2026-11-17':UPDATED,
     format:p.format,
     upload:p.upload,
     export:p.export,
