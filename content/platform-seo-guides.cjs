@@ -104,15 +104,15 @@ const archiveSeo={
   },
   imessage:{
     title:'How to Archive iMessage Conversations on iPhone or Mac (What Actually Works)',
-    seoTitle:'Can You Archive iMessages on iPhone? How to Save Chats | ChattoPaper',
+    seoTitle:'Can You Archive iMessages on iPhone? How to Save Chats | ChatToPaper',
     keyword:'archive imessage, how to archive imessage, imessage archive chat, archive iphone messages, archive imessage conversation',
     description:'iMessage has no separate chat archive folder. Learn what to do instead on iPhone, how to keep messages, and how to save a private PDF from a supported Mac Messages database.',
     answer:'No, Apple Messages does not have a dedicated Archive button that moves an existing conversation out of the inbox without deleting it. To preserve a chat, keep an independent backup or a supported copy of the Messages database and save a separate PDF. Muting notifications is not archiving, and deleting a conversation can also remove it from synced devices.',
     faq:[
       ['Can you archive iMessage conversations without deleting them?','There is no dedicated archive folder for individual conversations in Apple Messages. Hide Alerts can silence notifications, but it does not move the thread out of the conversation list. If your goal is preservation, keep the original data and create a separate readable copy instead.'],
       ['How do I keep old messages on my iPhone?','In Settings, open Apps, then Messages, and check Keep Messages under Message History. Select Forever if you want to prevent automatic age-based deletion. This setting is not an independent backup, and manual deletion can still sync to other devices using Messages in iCloud. See Apple Support for details.'],
-      ['How do I save an iMessage conversation as a PDF?','If your messages are available on a Mac, verify the conversation and its date range in Messages before making a copy of the local Messages database. In Finder, Go to Folder can open ~/Library/Messages. ChattoPaper reads a supported chat.db or sms.db copy locally, lets you select one thread, and generates a PDF. An iPhone alone does not normally expose that database as a selectable file.'],
-      ['Can I archive iMessages with timestamps and attachments?','For supported message data, ChattoPaper preserves available sender labels, message order and timestamps. Apple Messages attachments are not imported from chat.db in this version; keep the original library or backup and attachment files separately.'],
+      ['How do I save an iMessage conversation as a PDF?','If your messages are available on a Mac, verify the conversation and its date range in Messages before making a copy of the local Messages database. In Finder, Go to Folder can open ~/Library/Messages. ChatToPaper reads a supported chat.db or sms.db copy locally, lets you select one thread, and generates a PDF. An iPhone alone does not normally expose that database as a selectable file.'],
+      ['Can I archive iMessages with timestamps and attachments?','For supported message data, ChatToPaper preserves available sender labels, message order and timestamps. Apple Messages attachments are not imported from chat.db in this version; keep the original library or backup and attachment files separately.'],
       ['Does Recently Deleted work as an archive?','No. Apple says deleted messages and attachments are retained there for up to 30 days, unless removed permanently sooner. Do not delete a conversation just to archive it.']
     ]
   },
