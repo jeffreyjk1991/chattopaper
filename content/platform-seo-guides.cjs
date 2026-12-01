@@ -103,7 +103,7 @@ const archiveSeo={
     ]
   },
   imessage:{
-    title:'Can You Archive iMessage Conversations on iPhone? How to Save Chats',
+    title:'How to Archive iMessage Conversations on iPhone or Mac (What Actually Works)',
     seoTitle:'Can You Archive iMessages on iPhone? How to Save Chats | ChattoPaper',
     keyword:'archive imessage, how to archive imessage, imessage archive chat, archive iphone messages, archive imessage conversation',
     description:'iMessage has no separate chat archive folder. Learn what to do instead on iPhone, how to keep messages, and how to save a private PDF from a supported Mac Messages database.',
