@@ -575,29 +575,33 @@ write('manifest.webmanifest',JSON.stringify({name:'ChatToPaper',short_name:'Chat
 write('404.html',layout({title:'Page not found | ChatToPaper',description:'The requested ChatToPaper page could not be found.',canonical:`${SITE}/404`,robots:'noindex,follow',main:`<main class="article"><div class="eyebrow">404</div><h1>That page slipped away.</h1><p class="lede">Try the guide library or go back to the chat-to-PDF converter.</p><p><a class="btn" href="/blog/">Browse guides</a> <a class="btn" href="/">Go home</a></p></main>`}));
 
 console.log(`Built converter + ${articles.length} articles + ${cats.length} category hubs. Sitemap URLs: ${sitemapUrls.length}.`);
-// Notify IndexNow only from production builds and only for URLs that were recently changed.
-if (process.env.SUBMIT_INDEXNOW === 'true') (async () => {
+// Notify IndexNow only on opted-in production builds. Select explicit, recent
+// modification dates rather than the default sitemap date for unchanged pages.
+if (process.env.SUBMIT_INDEXNOW === 'true' && process.env.VERCEL_ENV === 'production') (async () => {
   try {
-    const recentUrls = sitemapUrls
-      .filter(item => ['2026-11-25','2026-11-26'].includes(item.lastmod))
-      .map(item => item.loc);
+    const { recentIndexNowUrls } = require('./scripts/indexnow-urls.cjs');
+    const recentUrls = recentIndexNowUrls(sitemapUrls, SITE);
     if (!recentUrls.length) return;
+    const keyLocation = new URL('/' + INDEXNOW_KEY + '.txt', SITE).href;
+    const verification = await fetch(keyLocation, {redirect:'error', signal:AbortSignal.timeout(10000)});
+    if (!verification.ok || (await verification.text()).trim() !== INDEXNOW_KEY) {
+      console.warn('IndexNow skipped: public key file could not be validated.');
+      return;
+    }
     const payload = JSON.stringify({
       host: new URL(SITE).host,
       key: INDEXNOW_KEY,
+      keyLocation,
       urlList: recentUrls
     });
-    const submit = endpoint => fetch(endpoint, {
+    const response = await fetch('https://api.indexnow.org/indexnow', {
       method: 'POST',
       headers: {'content-type':'application/json; charset=utf-8','user-agent':'ChatToPaper-IndexNow/1.0'},
-      body: payload
+      body: payload,
+      signal: AbortSignal.timeout(10000)
     });
-    let response = await submit('https://api.indexnow.org/indexnow');
-    if (!response.ok && response.status === 403) {
-      console.warn('IndexNow global endpoint rejected key validation; retrying through Bing.');
-      response = await submit('https://www.bing.com/indexnow');
-    }
-    if (response.ok || response.status === 202) console.log(`IndexNow accepted ${recentUrls.length} recently changed URLs (HTTP ${response.status}).`);
+    if (response.ok) console.log(`IndexNow accepted ${recentUrls.length} recently changed URLs (HTTP ${response.status}).`);
+    else if (response.status === 403) console.warn('IndexNow HTTP 403: endpoint rejected key validation despite public key-file check; no automatic retry.');
     else console.warn(`IndexNow submission returned HTTP ${response.status}; deployment continues.`);
   } catch (error) {
     console.warn('IndexNow submission skipped:', error.message);
