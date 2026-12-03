@@ -83,11 +83,14 @@ const archiveSeo={
     seoTitle:'How to Archive Instagram DMs — Download & Save a Conversation | ChatToPaper',
     keyword:'archive instagram conversation, archive instagram dm, save instagram chat, download instagram conversation',
     description:'Archive an Instagram DM conversation by downloading message data from Meta Accounts Center, keeping the original export and creating a readable PDF copy when needed.',
-    answer:'For a durable Instagram DM archive, download your message data from Meta Accounts Center, keep the original archive unchanged, and create a PDF copy for easier reading or printing.',
+    answer:'To keep a copy of an Instagram DM without deleting it, request your Instagram messages from Meta Accounts Center in JSON format, keep the original ZIP, then select the conversation in ChatToPaper and save a separate PDF. This creates an archive outside Instagram; it does not move or hide a chat in the Instagram inbox.',
     faq:[
       ['How do I archive an Instagram DM conversation?','Download your Instagram message data from Meta Accounts Center, keep the original archive as the source copy, and make a PDF derivative for reading or printing.'],
       ['How do I download an Instagram conversation?','Use Meta Accounts Center → Download your information, select Instagram messages and choose JSON when you want ChatToPaper to parse the export.'],
-      ['Can I save an Instagram chat as PDF?','Yes, when you have a supported Instagram message export. ChatToPaper can read supported message JSON locally in your browser and create a PDF.']
+      ['Can I save an Instagram chat as PDF?','Yes, when you have a supported Instagram message export. ChatToPaper can read supported message JSON locally in your browser and create a PDF.'],
+      ['Does archiving an Instagram chat as a PDF hide it in my inbox?','No. An exported archive is a separate copy. Creating a PDF does not change your Instagram inbox or delete the original conversation. Keep the chat until you have checked the saved copy.'],
+      ['Can I save just one Instagram conversation from a larger download?','Yes. For example, if your downloaded ZIP contains a group chat and a one-to-one chat, select the thread you want in ChatToPaper, review its participants and date range, then save that thread as a PDF. Keep the original ZIP separately.'],
+      ['Should I choose HTML or JSON for an Instagram DM export?','Choose JSON for ChatToPaper. HTML may be useful for reading an export in a browser, but this converter expects supported message JSON. Photos can only be included when the referenced image files are present.']
     ]
   },
   messenger:{
@@ -193,7 +196,7 @@ function buildGuide(p,intent){
     faq:intent.faq ? intent.faq(p) : null,
     intent:intent.id,
     published:intent.id==='archive'?'2026-11-17':UPDATED,
-    updated:intent.id==='archive'&&p.key==='imessage'?'2026-11-30':intent.id==='archive'?'2026-11-17':UPDATED,
+    updated:intent.id==='archive'&&p.key==='instagram'?'2026-12-03':intent.id==='archive'&&p.key==='imessage'?'2026-11-30':intent.id==='archive'?'2026-11-17':UPDATED,
     format:p.format,
     upload:p.upload,
     export:p.export,
