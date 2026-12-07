@@ -211,4 +211,22 @@ function buildGuide(p,intent){
 
 const guides=platforms.flatMap(p=>intents.map(i=>buildGuide(p,i)));
 
+const telegramExportGuide=guides.find(g=>g.slug==='export-telegram-messages-for-pdf');
+Object.assign(telegramExportGuide,{
+  updated:'2026-12-07',
+  description:'Find Telegram Desktop result.json, choose JSON instead of HTML, and keep referenced photos when exporting a single chat or several conversations for a PDF.',
+  answer:'To export Telegram messages for a PDF, open the conversation in Telegram Desktop, choose its three-dot menu and Export chat history, then select machine-readable JSON. Select result.json in ChattoPaper for text, or a ZIP containing result.json and the exported photos for supported images. Check the preview before saving.',
+  export:'For one conversation, use its three-dot menu in Telegram Desktop and choose Export chat history. For several conversations, use Settings → Advanced → Export Telegram data. Select JSON, choose only the chats and date range you need, and include photos if desired. Save the complete export folder separately. Telegram uses result.json for both an individual chat and a full JSON export.',
+  media:'The JSON references exported media files by relative paths; it does not contain the photo pixels. Keep result.json together with its media folders and ZIP the export folder if you want supported photos included. Missing, ambiguous or oversized files may be left as placeholders; audio and video are not playable in the PDF.',
+  limitation:'If the export contains messages.html or export_results.html instead of result.json, it is an HTML export. You can read it in a browser, but ChattoPaper does not currently parse Telegram HTML. Export again as JSON. The importer limits a JSON file to 20 MB, a ZIP to 300 MB and a selected conversation to 20,000 messages; for larger exports, choose a smaller date range in Telegram Desktop.',
+  faq:[
+    ['Where is result.json in a Telegram export?','Look in the folder saved by Telegram Desktop. Both individual-chat and full-account JSON exports use result.json. A full export can contain several chat objects; select the conversation you need in the preview.'],
+    ['Should I export Telegram as JSON or HTML?','Use JSON for ChattoPaper. An HTML export normally contains messages.html for one chat or export_results.html for a full export; those files are for viewing in a browser, not structured import.'],
+    ['How do I include Telegram photos in a PDF?','Keep the original result.json and the referenced exported media folders together in a ZIP. Select that ZIP, review the photo matches and warnings, and check the resulting PDF. A bare JSON file does not include the actual image data.'],
+    ['Why will my large Telegram export not open?','The current importer accepts JSON files up to 20 MB, ZIP files up to 300 MB and a selected conversation of up to 20,000 messages. Export just the needed chat or a shorter date range, and omit unnecessary media.'],
+    ['Are my Telegram messages uploaded?','No. Supported chat files are parsed in your browser, not uploaded to the ChattoPaper application server. Keep your original export private.'],
+    ['Can ChattoPaper recover deleted Telegram messages?','No. The PDF reflects the supported data present in the export, not messages that are absent from it.']
+  ]
+});
+
 module.exports={UPDATED,platforms,intents,guides};
