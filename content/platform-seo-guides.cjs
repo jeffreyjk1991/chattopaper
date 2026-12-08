@@ -229,4 +229,21 @@ Object.assign(telegramExportGuide,{
   ]
 });
 
+const messengerDatesGuide=guides.find(g=>g.slug==='messenger-messages-pdf-dates-times');
+Object.assign(messengerDatesGuide,{
+  updated:'2026-12-08',
+  description:'Save Messenger messages as PDF with sender names and dates. Understand UTC timestamps, date differences, and numbered JSON parts before printing.',
+  answer:'Download Messenger messages as JSON from Meta, open the ZIP in the converter, and choose the conversation. The importer reads the exported timestamp_ms values and displays dates and times in UTC. Review the preview before filtering dates or downloading your PDF.',
+  export:'Use Meta Accounts Center or Facebook Download Your Information, select Messages, and choose JSON. Keep the complete original ZIP, including numbered message_N.json files for the same conversation and any exported media. Select the thread in the preview rather than editing or combining JSON manually.',
+  limitation:'Meta exports store absolute timestamps, not the original device time zone. For example, a fictional message sent on December 7 at 8:00 PM in New York (EST, UTC-5) appears as December 8 at 01:00 UTC. This is the same instant, not a missing or reordered message. Check both neighboring dates when filtering messages near midnight. The importer sorts supported numbered JSON parts in one conversation by the exported timestamps.',
+  faq:[
+    ['Why are my Messenger PDF times different from my phone?','The importer displays Meta timestamp_ms values in UTC rather than guessing your original device time zone. Compare the UTC time with the local offset that applied when the message was sent.'],
+    ['Why does a message appear under the next date?','A message near midnight in one time zone can belong to a different calendar date in UTC. For example, December 7 at 8:00 PM EST is December 8 at 01:00 UTC. Review the neighboring UTC date before filtering your PDF.'],
+    ['Do I need to merge message_1.json and message_2.json myself?','No. Keep the numbered files in their original conversation folder inside the ZIP. Supported parts of the same thread are grouped and sorted by the exported timestamp.'],
+    ['Can I save just one Messenger conversation with dates?','Yes. Open the supported ZIP, select the conversation and review the sender names, dates and times before selecting a date range and downloading the PDF.'],
+    ['Does a Messenger PDF prove when a message was actually sent?','The PDF presents the timestamps in your source export. It does not independently authenticate them or certify a legal record. Keep the original ZIP and note the time-zone convention separately.'],
+    ['Are my Messenger messages uploaded?','No. Supported conversation files are processed locally in your browser rather than uploading message contents to the application server.']
+  ]
+});
+
 module.exports={UPDATED,platforms,intents,guides};
