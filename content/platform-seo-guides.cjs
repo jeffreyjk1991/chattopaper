@@ -246,4 +246,22 @@ Object.assign(messengerDatesGuide,{
   ]
 });
 
+const instagramPrintGuide=guides.find(g=>g.slug==='print-instagram-conversation');
+Object.assign(instagramPrintGuide,{
+  updated:'2026-12-08',
+  title:'How to Print an Instagram DM Conversation Without Screenshots',
+  description:'Print Instagram DMs from a JSON export as a readable PDF. Select one chat, check dates and photos, and review paper size and page scaling before printing.',
+  answer:'Request Instagram messages in JSON format from Meta Accounts Center, open the downloaded ZIP, select the conversation and download a PDF. Open the saved PDF in your device’s PDF viewer and print it, rather than printing the Instagram inbox or taking screenshots of every message.',
+  media:'For photos, keep the original ZIP with its referenced images. Preview the conversation and inspect the saved PDF before printing; a JSON file by itself does not contain the actual image data.',
+  limitation:'An export contains only available message history. A PDF cannot restore missing, deleted or unsent messages. For example, if a fictional travel-planning thread has 300 messages across several months but you only need the booking discussion, select that thread and the relevant date range, then verify the first and last messages before printing.',
+  faq:[
+    ['How can I print an Instagram DM conversation without screenshots?','Download your Instagram message data as JSON in Meta Accounts Center, open the supported ZIP, choose the conversation and download a PDF. Open the PDF and use its print dialog.'],
+    ['Can I print just one conversation or a few days?','Yes. Select the conversation and date range in the converter, then inspect the resulting PDF. A separate print page range can limit which PDF pages you send to the printer.'],
+    ['Which print settings should I use for an Instagram chat PDF?','In your PDF viewer, choose the paper size loaded in your printer, such as A4 or US Letter. Check the print preview for clipped text or images. Use Fit if the edges are cut off, and print a test page before a long conversation.'],
+    ['Can I print Instagram DMs with photos?','Supported photos can appear when the archive includes the files referenced by the message data. Check the PDF for missing images before printing.'],
+    ['Does printing a conversation change my Instagram inbox?','No. A downloaded PDF is a separate copy of available exported messages and does not move, delete or change the conversation in Instagram.'],
+    ['Are my Instagram messages uploaded to the converter?','No. Supported conversation files are processed locally in your browser. Keep the original ZIP and the resulting PDF private.']
+  ]
+});
+
 module.exports={UPDATED,platforms,intents,guides};
