@@ -264,4 +264,21 @@ Object.assign(instagramPrintGuide,{
   ]
 });
 
+const messengerPrintGuide=guides.find(g=>g.slug==='print-messenger-conversation');
+Object.assign(messengerPrintGuide,{
+  updated:'2026-12-10',
+  title:'How to Print a Facebook Messenger Conversation Without Screenshots',
+  description:'Print one Facebook Messenger chat from a JSON export. Keep numbered message files together, check dates and photos, and print the downloaded PDF.',
+  answer:'Request Messages in JSON format from Meta Accounts Center, keep the original ZIP, and select one conversation in the converter. Review sender names and dates, download the PDF, then open it in a PDF viewer and choose Print. You do not need to screenshot or print the live Messenger inbox.',
+  limitation:'Keep numbered message JSON parts in the same conversation folder. The importer groups supported parts and shows exported timestamps in UTC. For a fictional example, if a conversation has messages on December 7 and 8, including a late-evening message in New York that appears on December 8 in UTC, check both dates in the preview before choosing a date range. The PDF is a copy of available export data, not a recovery tool or an authenticated record.',
+  faq:[
+    ['How do I print a Facebook Messenger conversation without screenshots?','Download Messages in JSON format from Meta Accounts Center, open the supported ZIP, select one thread, review the preview and download the PDF. Open the downloaded PDF in a PDF viewer and use its Print command.'],
+    ['Can I print only part of a long Messenger conversation?','Yes. Choose the conversation and desired date range before generating the PDF. If you want only a few pages of the saved file, use the PDF viewer’s print page-range setting instead. Check the first and last messages before printing.'],
+    ['Do I need to combine numbered Messenger JSON files?','No. Keep message_1.json, message_2.json and any other supported parts in their original conversation folder inside the ZIP so they can be grouped.'],
+    ['What if Messenger dates in the PDF look different from my phone?','The importer displays exported Meta timestamps in UTC. Check the local offset and neighboring dates before filtering, especially for messages sent around midnight.'],
+    ['How do I avoid cutting off messages or photos on paper?','Open the PDF print preview, select the paper size your printer uses, and choose Fit if content is clipped. Print one test page before printing the whole thread. Supported photos must be present in the original export.'],
+    ['Are my Messenger messages uploaded or changed when I print them?','No. Supported files are processed locally in your browser, and printing the downloaded PDF does not change your Messenger inbox. Keep your original export and PDF private.']
+  ]
+});
+
 module.exports={UPDATED,platforms,intents,guides};
