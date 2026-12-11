@@ -96,6 +96,11 @@
       "permanent": true
     },
     {
+      "source": "/wrapped/",
+      "destination": "/chat-wrapped/",
+      "permanent": true
+    },
+    {
       "source": "/blog/save-whatsapp-conversation-as-pdf/",
       "destination": "/blog/convert-whatsapp-chat-to-pdf/",
       "permanent": true
