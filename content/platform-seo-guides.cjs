@@ -281,4 +281,22 @@ Object.assign(messengerPrintGuide,{
   ]
 });
 
+const telegramPrintGuide=guides.find(g=>g.slug==='print-telegram-conversation');
+Object.assign(telegramPrintGuide,{
+  updated:'2026-12-11',
+  title:'How to Print a Telegram Conversation Without Screenshots',
+  description:'Print a Telegram chat from a Desktop JSON export. Keep photos with result.json, select the conversation and dates, then print the downloaded PDF.',
+  answer:'In Telegram Desktop, open the conversation, choose Export chat history from its three-dot menu, and select JSON. Open result.json or a ZIP containing it and the exported photos in the converter. Select the conversation and dates, download the PDF, then print it from a PDF viewer instead of taking screenshots.',
+  export:'Export an individual chat from its three-dot menu in Telegram Desktop, or use Settings → Advanced → Export Telegram data for multiple conversations. Select JSON, not HTML. Keep the original export folder and use a ZIP containing result.json and its media folders if you want photos.',
+  limitation:'A PDF is limited to available messages in the export. For a fictional trip-planning chat with months of messages, select only the travel dates in the converter, verify the first and last messages, then choose A4 or US Letter under Finishing touches before downloading. Print a test page before printing the whole file.',
+  faq:[
+    ['How can I print a Telegram chat without screenshots?','Export the conversation as JSON in Telegram Desktop, open the supported export in the converter, review the preview, download a PDF and open it in a PDF viewer to print.'],
+    ['Can I print a Telegram export that contains messages.html?','HTML is useful for viewing or printing directly from your browser, but this converter requires Telegram JSON. Export the chat again as JSON to create its formatted PDF.'],
+    ['How do I print Telegram messages with photos?','Include photos when exporting and keep result.json with the referenced image folders in a ZIP. Check the matched photos and warnings before printing. A JSON file alone does not contain the image pixels.'],
+    ['Can I print a single Telegram conversation or only part of it?','Yes. Select the conversation from a supported multi-chat export and choose your dates before creating the PDF. To print only some pages of the saved PDF, use the PDF viewer’s page-range setting.'],
+    ['How can I avoid clipped text or photos when printing?','Choose the paper size your printer uses in Finishing touches before generating the PDF. Check the PDF print preview, use Fit if content is clipped, and print one test page.'],
+    ['Does printing a Telegram conversation change or restore its messages?','No. The PDF is a separate copy of supported exported data. It does not modify the chat, recover deleted content or independently authenticate messages.']
+  ]
+});
+
 module.exports={UPDATED,platforms,intents,guides};
