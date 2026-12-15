@@ -319,4 +319,23 @@ Object.assign(imessageExportGuide,{
   ]
 });
 
+const smsExportGuide=guides.find(g=>g.slug==='export-sms-messages-for-pdf');
+Object.assign(smsExportGuide,{
+  updated:'2026-12-14',
+  title:'How to Export Android SMS Messages to PDF From an XML Backup',
+  description:'Save Android text messages as PDF from an SMS Backup & Restore XML file. Check the file size, contact, UTC dates and MMS limitations before converting.',
+  answer:'Create an SMS Backup & Restore-compatible XML backup on Android, select one XML file no larger than 100 MB in the converter, choose the contact thread, and review the messages before downloading a free PDF. For iPhone texts, use a supported Apple Messages database copy instead of Android XML.',
+  export:'In an Android backup app that produces SMS Backup & Restore XML, choose messages and save a backup you can access in your file picker. Keep the original file unchanged. Select a single XML file, not a screenshot, a PDF or an entire device backup. If the XML is over 100 MB, use the backup app to create a smaller export when that option is available.',
+  media:'The Android XML importer reads text from SMS records, not MMS records or embedded attachments. RCS messages are not guaranteed to be present as supported SMS records. Keep the original backup and compare the result with the conversation on your phone.',
+  limitation:'Android SMS records are grouped by phone address. Sent messages are labelled You, and received messages use the exported contact name or number. Dates and times are displayed in UTC. For example, a fictional message sent at 8:00 PM EST on December 7 appears at 01:00 UTC on December 8. Check both dates before filtering. A PDF cannot restore messages to your phone.',
+  faq:[
+    ['Which Android SMS backup file can I convert to PDF?','Choose one SMS Backup & Restore-compatible XML file no larger than 100 MB. A supported backup contains SMS records with message text, addresses and timestamps.'],
+    ['Can I export just one contact from an SMS backup?','Yes. If the file contains multiple phone addresses, choose the relevant conversation in the converter, then review the first and last messages before creating the PDF.'],
+    ['Why does the PDF show a phone number instead of a name?','The importer uses the contact name stored in the XML when available. Otherwise it uses the phone address. Sent messages are labelled You.'],
+    ['Why are my SMS dates or times different from the phone?','The XML timestamps are displayed in UTC. Check your local time offset, especially near midnight, before selecting a date range.'],
+    ['Will my MMS photos or RCS chat history be included?','The current Android XML reader imports SMS text records only, not MMS records or attachments. RCS content is not guaranteed. Verify the original backup and the PDF separately.'],
+    ['Can I convert iPhone text messages using the same XML method?','The Apple Messages workflow requires a supported chat.db or sms.db database copy, not an Android XML backup. Neither method accesses a live phone inbox directly.']
+  ]
+});
+
 module.exports={UPDATED,platforms,intents,guides};
