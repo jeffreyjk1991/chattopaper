@@ -277,6 +277,24 @@ for (const article of articles) {
       ]
     });
   }
+  if (article.slug === 'whatsapp-conversation-keepsake-book') {
+    article.updated = '2026-12-16';
+    article.description = 'Make a printed WhatsApp memory book from your exported conversation: choose meaningful dates, match photos, preview pages and prepare a PDF for binding or home printing.';
+    article.answer = 'Export your WhatsApp chat with media, keep the original ZIP, then create a free printable PDF from a meaningful date range. Choose a readable layout and paper size, check photo matches and print a sample page before sending a copy to a book printer.';
+    article.sections = [
+      ['Choose a story, not just a page count', '<p>For a Christmas gift, anniversary or family memory book, start with a specific trip, milestone or year. Export the conversation with media if photos matter; preserve the original ZIP unchanged. Use the date filter rather than editing the transcript. For example, in a fictional family chat, select December 20–31 to keep holiday plans, a dinner photo and the New Year messages. This is an illustrative workflow, not a measured output or real conversation.</p>'],
+      ['Prepare the pages for printing', '<ol class="steps"><li>Open the supported export in the free <a href="/whatsapp-to-pdf/">WhatsApp to PDF converter</a> and review dates, names and supported photo matches.</li><li>Choose chat bubbles for a personal feel or transcript layout for a denser book. Select A4 or US Letter based on the printer’s accepted page size.</li><li>Preview the first, last and several image-heavy pages. Check text size, line wrapping, cropped or missing pictures and page breaks.</li><li>Download the PDF, print one or two test pages at actual size and check readability. For two-sided printing, confirm the flip direction on a short test.</li></ol><p>If the printer requires a different trim size, bleed, binding gutter or a separate cover file, ask for its specifications first. The converter creates a paginated conversation PDF, not a custom book-production package.</p>'],
+      ['Check photos and privacy before sharing', '<p>If a photo was not included in the original export, the converter cannot reconstruct it. Review the <a href="/blog/whatsapp-photos-missing-from-pdf/">missing-photo guide</a> and keep exported filenames intact. The source conversation is processed locally, but sending your finished PDF to a printing service is a separate disclosure. Review names, phone numbers, private messages and photos; obtain permission where appropriate. Keep an unshared original and only share a copy you are comfortable disclosing.</p>'],
+      ['Add a year-in-review card if you want one', '<p>For a shorter visual companion, create a <a href="/whatsapp-wrapped/">WhatsApp Wrapped 2026 recap</a> from the same supported export and save its shareable image separately. The recap reflects only the messages available for the selected year. It is not a complete transcript or an automatically inserted book cover. Review the card and use anonymous labels before sharing.</p>']
+    ];
+    article.faq = [
+      ['Can I make a WhatsApp chat into a physical book?', 'Yes. Create a printable PDF from a supported chat export, then print it yourself or use a printing service that accepts the PDF’s page size. Confirm binding and cover requirements separately.'],
+      ['Can I include photos in my WhatsApp memory book?', 'Supported exported photos can appear when their matching files are present. Export with media, preserve filenames and check the preview before printing.'],
+      ['Can I print just a holiday or anniversary conversation?', 'Yes. Choose a date range from the available exported messages, preview the result and save the PDF. Keep the original archive separately.'],
+      ['Is a WhatsApp Wrapped card the same as a chat book?', 'No. A Wrapped card summarizes available messages as a visual recap. The PDF is a readable transcript for printing and archiving.'],
+      ['Does creating a PDF include professional book printing?', 'No. PDF conversion is free; a third-party printing or binding service is separate and may charge its own fees.']
+    ];
+  }
   if (article.slug === 'save-whatsapp-conversation-loved-one') {
     article.updated = '2026-12-01';
     article.sections = [...article.sections, ['A year-end recap to go with your keepsake', '<p>If you want a short visual summary rather than the full transcript, create a free <a href="/whatsapp-wrapped/">WhatsApp Wrapped 2026 card</a> from the same supported chat export. Choose the year, review message totals and favorite emoji, and download a shareable image. A recap reflects only the messages present in your export, not necessarily the entire year. It is not a replacement for your PDF or original archive. Keep anonymous labels on and get permission before sharing personal details.</p>']];
