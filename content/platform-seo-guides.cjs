@@ -338,4 +338,22 @@ Object.assign(smsExportGuide,{
   ]
 });
 
+
+const telegramDatesGuide=guides.find(g=>g.slug==='telegram-messages-pdf-dates-times');
+Object.assign(telegramDatesGuide,{
+  updated:'2026-12-18',
+  description:'Save Telegram messages to PDF with dates, times and sender names. Check exported local dates, UTC fallback, date filters and missing timestamps before printing.',
+  answer:'Export your chat as JSON from Telegram Desktop, open result.json or a ZIP containing it, select the conversation and leave Show timestamps enabled. The importer uses the date and time written in the exported date field when readable; otherwise it can use the Unix timestamp in UTC. Check several known messages before saving.',
+  export:'In Telegram Desktop, open one chat and choose Export chat history from its three-dot menu, or use Settings → Advanced → Export Telegram data for multiple chats. Choose JSON rather than HTML. Keep the original result.json unchanged, with any exported media folders if you need photos. Select the relevant thread and compare its earliest and latest messages with the preview.',
+  limitation:'The importer reads the calendar date and hour/minute from a readable date field without converting it to your current device timezone. If that field is absent or unreadable, a usable date_unixtime value is displayed in UTC. For a fictional example, a date of 2026-12-17T20:30:00 is displayed as December 17 at 20:30, even if date_unixtime is 1797557400. With only that Unix timestamp, the expected display is December 18 at 01:30 UTC. These examples describe the source-field rules, not a verified real conversation. Check neighboring dates before using Choose your dates; undated entries can remain in the document because a date filter cannot safely place them. HTML exports are not supported for structured import.',
+  faq:[
+    ['How do I keep dates, times and sender names in a Telegram PDF?','Select a supported Telegram JSON export, choose the chat if prompted, keep Show timestamps enabled and review the preview before creating the PDF. Sender labels and calendar dates come from the supported export fields.'],
+    ['Does a Telegram PDF use local time or UTC?','The importer prefers the readable date field and preserves its written calendar date and hour/minute. When that field cannot be read, it falls back to a usable date_unixtime value in UTC. It does not automatically translate either display to your current device timezone.'],
+    ['Why is a message shown on a different day from my phone?','Compare the original exported date with the preview. A UTC fallback can move a late-evening local message into the next calendar day. Check both dates before narrowing your range, rather than changing the original JSON.'],
+    ['Can I print only messages between two dates?','Yes. Use Choose your dates and verify the first and last dated messages. Entries without a usable date can remain visible because they cannot safely be assigned to a date range.'],
+    ['Can I include photos and timestamps together?','Yes, when supported photo files referenced by result.json are included in the ZIP. Review the photo matches and date labels before downloading.'],
+    ['Does the PDF recover or authenticate missing Telegram messages?','No. It presents supported data from the chosen export. Keep the original JSON and media separately; the PDF cannot recover deleted messages or independently verify their authenticity.']
+  ]
+});
+
 module.exports={UPDATED,platforms,intents,guides};
