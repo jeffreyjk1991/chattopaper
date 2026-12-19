@@ -356,4 +356,23 @@ Object.assign(telegramDatesGuide,{
   ]
 });
 
+
+const messengerExportDiagnosticsGuide=guides.find(g=>g.slug==='messenger-export-wont-convert-pdf');
+Object.assign(messengerExportDiagnosticsGuide,{
+  updated:'2026-12-19',
+  description:'Fix a Messenger export with missing chats, incomplete dates or unsupported JSON. Check secure storage, numbered message files and archive size before converting.',
+  answer:'If a Messenger export will not convert, check whether the missing messages are actually in the downloaded archive. Request Messages in JSON format from Meta Accounts Center, and check Messenger secure storage separately if encrypted history is missing. Select one supported ZIP or JSON file, preserve its original folder structure, and compare the preview with the conversation before saving.',
+  export:'For a regular account export, select the Facebook profile, Messages, the required date range and JSON in Meta Accounts Center. If the archive stops around the switch to end-to-end encryption, check the message storage settings under Privacy & safety in Facebook Messages on a computer. Meta explains that encrypted history is kept separately in secure storage when enabled. If a secure-storage download option is available, keep that download separately. Its file structure can differ from the regular account export, so compatibility is not guaranteed. Do not reset your PIN, delete the original chat or clear the app to troubleshoot a PDF.',
+  official:'https://about.fb.com/news/2024/03/end-to-end-encryption-on-messenger-explained/',
+  limitation:'Inspect the ZIP locally before retrying. The supported regular archive contains numbered JSON files such as messages/inbox/family_123/message_1.json and message_2.json, with messages and participants arrays. Archived and filtered thread folders are also recognized. Keep the numbered files inside their original thread folder; selecting one standalone JSON imports only that part. Use one ZIP under 300 MB or one supported JSON no larger than 20 MB. Individual message JSON entries above the importer limit are not read from a ZIP. If the original export omits recent history, the PDF cannot restore it. For example, if a fictional thread has 12 messages in part one and 8 distinct messages in part two, the intact supported archive should present 20 message records before date filtering, whereas opening only part one cannot include the other eight.',
+  faq:[
+    ['Why are messages missing after Messenger enabled encryption?','The regular account download may not contain all encrypted history. Check the secure storage and download options in Facebook Messages, preserve any available export separately, and verify its actual contents. Secure-storage export compatibility is not guaranteed.'],
+    ['Why does the converter not find my Messenger chat in a ZIP?','Check that the archive contains supported numbered message JSON files inside the messages/inbox, archived_threads or filtered_threads conversation folders. HTML-only downloads and unfamiliar JSON structures may not import.'],
+    ['Can I select message_1.json and message_2.json together?','Use the original supported ZIP to group parts of the same thread. A standalone JSON import reads only one file; do not select multiple JSON files or multiple ZIPs at once.'],
+    ['How large can a Messenger export be?','Choose one ZIP under 300 MB or a supported standalone JSON no larger than 20 MB. Individual JSON entries over 20 MB are not read from a ZIP. If necessary, request a smaller date range from Meta.'],
+    ['Why are some Messenger dates different from my phone?','Supported Meta message timestamps are displayed in UTC. Check the date offset around midnight and verify the first and last messages before using the date filter.'],
+    ['Can this converter recover missing encrypted or deleted messages?','No. It reads supported data already present in the selected file, not your live account or encrypted backups. Keep the original exports and verify the preview before relying on the PDF.']
+  ]
+});
+
 module.exports={UPDATED,platforms,intents,guides};
