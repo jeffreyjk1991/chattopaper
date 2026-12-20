@@ -1,0 +1,43 @@
+{
+  "title": "Fictional weekend plans",
+  "participants": [
+    {
+      "name": "Alex"
+    },
+    {
+      "name": "Sam"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Alex",
+      "timestamp_ms": 1767182400000,
+      "content": "Last year"
+    },
+    {
+      "sender_name": "Alex",
+      "timestamp_ms": 1796385600000,
+      "content": "Weekend plans!"
+    },
+    {
+      "sender_name": "Sam",
+      "timestamp_ms": 1796389200000,
+      "content": "Sounds good"
+    },
+    {
+      "sender_name": "Alex",
+      "timestamp_ms": 1796392800000,
+      "content": "Coffee first"
+    },
+    {
+      "sender_name": "Sam",
+      "timestamp_ms": 1796464800000,
+      "content": "See you soon"
+    },
+    {
+      "sender_name": "Alex",
+      "timestamp_ms": 1796554800000,
+      "content": "Thanks for a fun weekend"
+    }
+  ]
+}

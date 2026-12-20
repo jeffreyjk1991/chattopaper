@@ -10,3 +10,18 @@ test('Wrapped accepts Meta JSON for Instagram and Messenger, counting multi-phot
 test('Wrapped accepts SMS XML and isolates selected contact',async()=>{const f=file('sms.xml','<smses count="2"><sms address="123" contact_name="Alex" type="1" date="'+Date.UTC(2026,0,1)+'" body="Hello"/><sms address="456" contact_name="Sam" type="2" date="'+Date.UTC(2026,0,2)+'" body="Hi"/></smses>');const a=await WrappedImport.readFiles([f],{},deps);assert.equal(a.choices.length,2);const s=await WrappedImport.readFiles([f],{conversationId:a.choices[0].id},deps);assert.equal(s.platform,'sms');assert.equal(stats(s).total,1)});
 test('Wrapped dispatches Apple Messages database to existing tested reader',async()=>{const row={sender:'You',timestamp:Date.UTC(2026,0,1),dateKey:'2026-01-01',text:'Hello'};let calls=0;const d={...deps,ChatAppleMessages:{readFiles:async(files,opts)=>{calls++;assert.equal(files[0].name,'chat.db');return opts.conversationId?{platform:'imessage',parsed:{messages:[row]}}:{needsConversation:true,choices:[{id:'apple:1'}]}}}};const f=file('chat.db','stub for dispatcher test');assert.equal((await WrappedImport.readFiles([f],{},d)).needsConversation,true);const s=await WrappedImport.readFiles([f],{conversationId:'apple:1'},d);assert.equal(stats(s).total,1);assert.equal(calls,2)});
 test('Wrapped rejects unsupported formats',async()=>{await assert.rejects(WrappedImport.readFiles([file('image.png','bad')],{},deps),/Unsupported file/)});
+
+// Validate the exact downloadable synthetic example, not a separate hand-written fixture.
+test('Public Instagram Wrapped example produces the documented year and all-time results',async()=>{
+ const raw=require('node:fs').readFileSync(require('node:path').join(__dirname,'../content/examples/instagram-wrapped-message_1.json'),'utf8');
+ const s=await WrappedImport.readFiles([file('message_1.json',raw)],{},deps);
+ assert.equal(s.platform,'meta');
+ const recap=stats(s);
+ assert.equal(recap.total,5);
+ assert.deepEqual(recap.participants,[['Alex',3],['Sam',2]]);
+ assert.deepEqual(recap.day,['2026-12-04',3]);
+ assert.equal(recap.activeDays,3);
+ assert.equal(recap.streak,3);
+ assert.equal(Wrapped.analyze(s.parsed.messages,'all').total,6);
+ assert.deepEqual(Wrapped.years(s.parsed.messages),['2026','2025']);
+});
