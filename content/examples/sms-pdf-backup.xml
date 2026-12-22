@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<smses count="3">
+  <sms address="+12025550101" contact_name="Alex" date="1796375700000" type="1" body="Meet at the cafe?" />
+  <sms address="+12025550101" contact_name="Alex" date="1796376000000" type="2" body="Yes, 10 am works." />
+  <sms address="+12025550101" contact_name="Alex" date="1796465100000" type="1" body="Thanks for meeting!" />
+</smses>
