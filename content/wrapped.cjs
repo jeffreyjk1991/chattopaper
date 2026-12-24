@@ -60,6 +60,10 @@ for(const p of platforms){
    qs.push(['Why is my recap missing messages?','Choose the original supported messages ZIP if your conversation is split into message_1.json, message_2.json and other numbered parts. The importer groups recognized files in the same conversation folder. Selecting a single JSON reads just that part; selecting several separate files at once is not supported. Check the export date range and selected conversation. Missing or deleted messages cannot be recovered.']);
    qs.push(['Is my 2026 Wrapped a complete year?','Before December 31 ends, it is a year-to-date recap. Make a fresh export after year-end and select 2026, not All time, to include the available messages for that year. Meta exports use UTC here: for example, December 31 at 7:30 pm in New York is January 1 at 00:30 UTC, so that message is counted in the next year.']);
  }
+ if(p.hint==='telegram'){
+   qs.push(['Why does my Telegram Wrapped show only my messages?','Telegram documents that public group and channel exports contain only messages sent by the person requesting the export. A recap can count only the readable messages in your file, not activity from the entire public group. Check the export scope before interpreting sender rankings.']);
+   qs.push(['Can I make my 2026 Telegram Wrapped before December 31?','Yes, but it is a year-to-date recap. Export again after year-end and choose 2026 rather than All time for a recap of the available messages in that year. Telegram statistics use the dates in the export.']);
+ }
  if(p.hint==='imessage'){
    qs.push(['Can I make iMessage Wrapped on my iPhone without a Mac?','Not directly from the Messages app. This generator needs a readable Apple Messages chat.db file from a Mac or compatible backup. If you already have that file, you can select it in a supported browser; screenshots and live iPhone message access are not supported inputs. Try the fictional sample to preview the cards before obtaining an export.']);
  }
@@ -69,6 +73,10 @@ for(const p of platforms){
  if(p.hint==='instagram'){
    const sampleHelp='<h3>Try a downloadable fictional Instagram export</h3><p><a href="/examples/instagram-wrapped/message_1.json" download="message_1.json">Download the example JSON (message_1.json)</a>. This entirely fictional file was written from scratch and contains no real messages or media. Choose it in the generator and select 2026. Expected results: 5 messages, Alex 3 and Sam 2, 3 active days, a 3-day streak, and December 4 as the busiest day (3 messages, UTC). Names may appear as Member 1 and Member 2 with the default privacy setting. Choose All time to include the one fictional 2025 message, for 6 messages total.</p>';
    body=body.replace('<h3>What does your chat recap reveal?</h3>',sampleHelp+'<h3>What does your chat recap reveal?</h3>').replace('<time datetime="2026-12-17">December 17, 2026</time>','<time datetime="2026-12-19">December 19, 2026</time>');
+ }
+ if(p.hint==='telegram'){
+   const sampleHelp='<h3>Try a fictional Telegram export before sharing your recap</h3><p><a href="/examples/telegram-pdf/result.json" download="result.json">Download the fictional result.json</a>. Choose this text-only example in the generator and select 2026. It contains three messages from Alex and Sam on December 4 and 5, with no real conversation data. Compare the sender leaderboard and activity recap with the original file; names may be anonymized by default.</p><p>For real conversations, choose Machine-readable JSON in Telegram Desktop rather than HTML. See the <a href="https://core.telegram.org/import-export" rel="noopener noreferrer">official Telegram export schema</a> for public group and channel export limitations.</p>';
+   body=body.replace('<h3>What does your chat recap reveal?</h3>',sampleHelp+'<h3>What does your chat recap reveal?</h3>').replace('<time datetime="2026-11-26">November 26, 2026</time>','<time datetime="2026-12-23">December 23, 2026</time>');
  }
  if(p.hint==='imessage') body=body.replace('<time datetime="2026-11-26">November 26, 2026</time>','<time datetime="2026-12-22">December 22, 2026</time>');
  const page=layout({title:pTitle,description:pDescription,canonical:url,main:body,jsonLd:ld(pSchema)});
@@ -90,5 +98,5 @@ write('runtime/wrapped-apple.js',read('src/apple-messages.js').replace('messages
 write('runtime/wrapped-sms.js',read('src/sms-importer.js'));
 write('runtime/wrapped-dispatch.js',read('src/wrapped-import.js'));
 write('runtime/wrapped-pako.js',zipLib);write('runtime/wrapped-core.js',read('src/wrapped-core.js'));write('runtime/wrapped-counter-v1.js',read('src/wrapped-counter.js'));write('runtime/wrapped-ui-v4.js',read('src/wrapped-ui.js'));
-return ['whatsapp-wrapped',...platforms.map(p=>p.slug),...guides.map(g=>g.slug)].map(slug=>({loc:SITE+'/'+slug+'/',lastmod:slug==='imessage-wrapped'?'2026-12-22':slug==='instagram-wrapped'?'2026-12-19':slug==='messenger-wrapped'?'2026-12-17':slug==='group-chat-wrapped'?'2026-12-06':'2026-11-26',priority:'0.9'}));
+return ['whatsapp-wrapped',...platforms.map(p=>p.slug),...guides.map(g=>g.slug)].map(slug=>({loc:SITE+'/'+slug+'/',lastmod:slug==='telegram-wrapped'?'2026-12-23':slug==='imessage-wrapped'?'2026-12-22':slug==='instagram-wrapped'?'2026-12-19':slug==='messenger-wrapped'?'2026-12-17':slug==='group-chat-wrapped'?'2026-12-06':'2026-11-26',priority:'0.9'}));
 };
