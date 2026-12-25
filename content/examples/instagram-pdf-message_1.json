@@ -1,0 +1,28 @@
+{
+  "title": "Fictional holiday plans",
+  "participants": [
+    {
+      "name": "Alex"
+    },
+    {
+      "name": "Sam"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Alex",
+      "timestamp_ms": 1796465100000,
+      "content": "Thanks for meeting!"
+    },
+    {
+      "sender_name": "Sam",
+      "timestamp_ms": 1796376000000,
+      "content": "Yes, 10 am works."
+    },
+    {
+      "sender_name": "Alex",
+      "timestamp_ms": 1796375700000,
+      "content": "Meet at the cafe?"
+    }
+  ]
+}
